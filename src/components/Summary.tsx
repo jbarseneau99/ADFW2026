@@ -5,7 +5,7 @@ import { useNav } from "../nav";
 import type { ViewId } from "../types";
 import { ClockBoard } from "./Clocks";
 import { TileArt } from "./TileArt";
-import { Arrow, StatusBadge } from "./ui";
+import { Arrow, BadgeRow } from "./ui";
 
 interface TileModel {
   id: "hotel" | "desert" | "flight" | "adfw";
@@ -185,7 +185,7 @@ export function Summary() {
                   {slot.quote && <em>{slot.quote}</em>}
                   <span>{slot.place}</span>
                 </span>
-                <StatusBadge status={slot.status} />
+                <BadgeRow mark={slot.mark} status={slot.status} />
               </button>
             </li>
           ))}

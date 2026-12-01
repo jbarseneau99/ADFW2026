@@ -2,6 +2,9 @@ export type ViewId = "summary" | "brant" | "lily" | "timeline" | "explore" | "ch
 
 export type EventStatus = "confirmed" | "pending" | "scheduled" | "in-progress";
 
+/** On-stage panel, or the speakers' welcome rather than a panel slot. */
+export type SpeakerMark = "speaker" | "invite";
+
 export type WorkflowStatus = "pending" | "in-progress" | "done";
 
 export type Category = "travel" | "hotel" | "adfw" | "desert";
@@ -24,6 +27,7 @@ export interface AgendaEvent {
   detail: string;
   location: string;
   status: EventStatus;
+  mark?: SpeakerMark;
 }
 
 export interface AgendaDay {
@@ -50,4 +54,5 @@ export interface SpeakingSlot {
   quote?: string;
   place: string;
   status: EventStatus;
+  mark: SpeakerMark;
 }

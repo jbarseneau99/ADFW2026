@@ -1,5 +1,5 @@
 import { DAYS, type DayId } from "./data";
-import type { EventStatus } from "./types";
+import type { EventStatus, SpeakerMark } from "./types";
 
 export type Who = "brant" | "lily" | "joint";
 export type Side = "above" | "below";
@@ -16,6 +16,8 @@ export interface Plot {
   location: string;
   note: string;
   status: EventStatus;
+  /** Set on the two on-stage panels so the chart can flag them. */
+  mark?: SpeakerMark;
   image?: string;
   quote?: string;
   exploreId?: string;
@@ -154,6 +156,7 @@ export const PLOTS: Plot[] = [
     quote: "Beyond the Prototype",
     note: "Beyond the Prototype: Financing Deep Tech. Confirmed speaking slot. It is on Lily's plan as well.",
     status: "confirmed",
+    mark: "speaker",
   },
   {
     id: "brant-wed",
@@ -193,6 +196,7 @@ export const PLOTS: Plot[] = [
     quote: "Sustainable View from Space",
     note: "Confirmed speaking slot. Four Seasons checkout follows in the afternoon, then the drive to Al Wathba.",
     status: "confirmed",
+    mark: "speaker",
   },
   {
     id: "joint-wathba",
