@@ -29,7 +29,7 @@ export function BrantView() {
     <div className="stack">
       <header className="page-intro">
         <p className="kicker">Traveler</p>
-        <h1>Brant Arseneau</h1>
+        <h1>J. Brant Arseneau</h1>
         <p>
           Speaking schedule, both hotels, and the Toronto–Abu Dhabi flights. The return is planned for Saturday,
           Dec 12, leaving Abu Dhabi alongside Lily.

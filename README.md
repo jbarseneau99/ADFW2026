@@ -1,6 +1,6 @@
 # Lily and Brant's Excellent Adventure
 
-A private-feeling trip site for **Brant Arseneau** and **Lily Marie Arseneau**, December 5–12, 2026. Abu Dhabi Finance Week runs Monday, December 7 through Thursday, December 10 on Al Maryah Island.
+A private-feeling trip site for **J. Brant Arseneau** and **Lily Marie Arseneau**, December 5–12, 2026. Abu Dhabi Finance Week runs Monday, December 7 through Thursday, December 10 on Al Maryah Island.
 
 **Live site:** https://jbarseneau99.github.io/ADFW2026/
 
