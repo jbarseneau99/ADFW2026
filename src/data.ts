@@ -27,6 +27,7 @@ export const SPEAKING: SpeakingSlot[] = [
     title: "Speakers' Welcome & Private Museum Tour",
     place: "Zayed National Museum",
     status: "confirmed",
+    mark: "invite",
   },
   {
     id: "growth",
@@ -36,6 +37,7 @@ export const SPEAKING: SpeakingSlot[] = [
     quote: "Beyond the Prototype: Financing Deep Tech",
     place: "ADFW · Al Maryah Island",
     status: "confirmed",
+    mark: "speaker",
   },
   {
     id: "space",
@@ -45,6 +47,7 @@ export const SPEAKING: SpeakingSlot[] = [
     quote: "Sustainable View from Space",
     place: "ADFW · Al Maryah Island",
     status: "confirmed",
+    mark: "speaker",
   },
 ];
 
@@ -262,6 +265,7 @@ export const BRANT_DAYS: AgendaDay[] = [
         detail: "RSVP confirmed.",
         location: "Zayed National Museum",
         status: "confirmed",
+        mark: "invite",
       },
       {
         id: "brant-dec6-hotel",
@@ -327,6 +331,7 @@ export const BRANT_DAYS: AgendaDay[] = [
         detail: "Beyond the Prototype: Financing Deep Tech.",
         location: "ADFW, Al Maryah Island",
         status: "confirmed",
+        mark: "speaker",
       },
     ],
   },
@@ -367,6 +372,7 @@ export const BRANT_DAYS: AgendaDay[] = [
         detail: "Sustainable View from Space.",
         location: "ADFW, Al Maryah Island",
         status: "confirmed",
+        mark: "speaker",
       },
       {
         id: "brant-dec10-out",

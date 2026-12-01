@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { asset } from "../assets";
 import { BRANT_DAYS, DAYS, HOTELS, SPEAKING, photoById } from "../data";
-import { StatusBadge } from "./ui";
+import { BadgeRow, SpeakerBadge, StatusBadge } from "./ui";
 import { Route } from "./ui";
 
 export function BrantView() {
@@ -30,6 +30,7 @@ export function BrantView() {
       <header className="page-intro">
         <p className="kicker">Traveler</p>
         <h1>J. Brant Arseneau</h1>
+        <SpeakerBadge kind="profile" />
         <p>
           Speaking schedule, both hotels, and the Toronto–Abu Dhabi flights. The return is planned for Saturday,
           Dec 12, leaving Abu Dhabi alongside Lily.
@@ -101,7 +102,7 @@ export function BrantView() {
                 {slot.quote && <p className="quote">{slot.quote}</p>}
                 <p className="place">{slot.place}</p>
               </div>
-              <StatusBadge status={slot.status} />
+              <BadgeRow mark={slot.mark} status={slot.status} />
             </li>
           ))}
         </ol>
@@ -188,7 +189,7 @@ export function BrantView() {
                           <div>
                             <div className="event-title">
                               <strong>{event.title}</strong>
-                              <StatusBadge status={event.status} />
+                              <BadgeRow mark={event.mark} status={event.status} />
                             </div>
                             <p>{event.detail}</p>
                             <p className="place">{event.location}</p>

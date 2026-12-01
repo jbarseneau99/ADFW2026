@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { EventStatus, WorkflowStatus } from "../types";
+import type { EventStatus, SpeakerMark, WorkflowStatus } from "../types";
 
 const LABELS: Record<EventStatus | WorkflowStatus, string> = {
   confirmed: "Confirmed",
@@ -11,6 +11,60 @@ const LABELS: Record<EventStatus | WorkflowStatus, string> = {
 
 export function StatusBadge({ status }: { status: EventStatus | WorkflowStatus }) {
   return <span className={`badge badge-${status}`}>{LABELS[status]}</span>;
+}
+
+const SPEAKER_LABEL: Record<SpeakerMark | "profile", string> = {
+  speaker: "Speaker",
+  invite: "Speaker Invite",
+  profile: "ADFW 2026 Speaker",
+};
+
+function MicIcon() {
+  return (
+    <svg className="speaker-mic" viewBox="0 0 16 16" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M8 1.15a2.35 2.35 0 0 0-2.35 2.35v3.25a2.35 2.35 0 0 0 4.7 0V3.5A2.35 2.35 0 0 0 8 1.15Z"
+      />
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        d="M4.15 7.05a3.85 3.85 0 0 0 7.7 0M8 10.9v2.35M6.05 13.55h3.9"
+      />
+    </svg>
+  );
+}
+
+export function SpeakerBadge({
+  kind,
+  compact = false,
+}: {
+  kind: SpeakerMark | "profile";
+  compact?: boolean;
+}) {
+  return (
+    <span className={`speaker-pill speaker-${kind}${compact ? " is-compact" : ""}`}>
+      <MicIcon />
+      {SPEAKER_LABEL[kind]}
+    </span>
+  );
+}
+
+export function BadgeRow({
+  mark,
+  status,
+}: {
+  mark?: SpeakerMark;
+  status: EventStatus | WorkflowStatus;
+}) {
+  return (
+    <span className="badge-row">
+      {mark && <SpeakerBadge kind={mark} />}
+      <StatusBadge status={status} />
+    </span>
+  );
 }
 
 export function Segmented<T extends string>({

@@ -14,7 +14,7 @@ import {
   type Plot,
   type Who,
 } from "../plots";
-import { StatusBadge } from "./ui";
+import { SpeakerBadge, StatusBadge } from "./ui";
 
 type Filter = "all" | Who;
 
@@ -195,7 +195,7 @@ export function TimelineView() {
             {visible.map((item) => (
               <div
                 key={`${item.plot.id}-node`}
-                className={`node node-${item.plot.who}${item.plot.id === activeId ? " is-hot" : ""}`}
+                className={`node node-${item.plot.who}${item.plot.mark === "speaker" ? " is-speaker" : ""}${item.plot.id === activeId ? " is-hot" : ""}`}
                 style={{ left: item.x, top: PLOT_LAYOUT.axisY }}
                 aria-hidden="true"
                 onClick={() => setSelected(item.plot.id)}
@@ -243,7 +243,7 @@ function PlotCard({
   return (
     <button
       type="button"
-      className={`plot-card who-${plot.who}${hot ? " is-hot" : ""}${plot.status === "pending" ? " is-pending" : ""}`}
+      className={`plot-card who-${plot.who}${hot ? " is-hot" : ""}${plot.status === "pending" ? " is-pending" : ""}${plot.mark === "speaker" ? " is-speaker" : ""}`}
       style={{ left, top, width: PLOT_LAYOUT.cardWidth, height: PLOT_LAYOUT.cardHeight }}
       aria-pressed={hot}
       onClick={onSelect}
@@ -252,6 +252,7 @@ function PlotCard({
       onFocus={() => onHover(true)}
       onBlur={() => onHover(false)}
     >
+      {plot.mark === "speaker" && <SpeakerBadge kind="speaker" compact />}
       <span className="plot-media">
         {image ? (
           <img src={asset(image.file)} alt="" width={image.width} height={image.height} draggable={false} />
@@ -279,7 +280,7 @@ function Detail({ plot, onExplore }: { plot: Plot | null; onExplore: (id: string
   const day = dayById(plot.day);
   const image = plot.image ? imageById(plot.image) : undefined;
   return (
-    <section className="plot-detail" aria-live="polite">
+    <section className={image ? "plot-detail" : "plot-detail is-text"} aria-live="polite">
       {image && (
         <img src={asset(image.file)} alt={image.alt} width={image.width} height={image.height} />
       )}
@@ -288,6 +289,7 @@ function Detail({ plot, onExplore }: { plot: Plot | null; onExplore: (id: string
         <h2>{plot.title}</h2>
         <p className="plot-meta">
           <span className={`who who-${plot.who}`}>{WHO_LABEL[plot.who]}</span>
+          {plot.mark === "speaker" && <SpeakerBadge kind="speaker" />}
           <StatusBadge status={plot.status} />
         </p>
         <p className="plot-facts">
