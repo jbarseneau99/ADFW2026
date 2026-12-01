@@ -95,12 +95,11 @@ export function Summary() {
     <div className="stack">
       <section className="hero">
         <div className="hero-copy">
-          <p className="kicker">Brant Arseneau & Lily Marie Arseneau</p>
-          <h1>ADFW 2026 · Abu Dhabi Itinerary</h1>
-          <p className="lede">Dec 5 – Dec 12, 2026</p>
+          <h1>Lily and Brant's Excellent Adventure</h1>
+          <p className="lede">ADFW 2026</p>
           <p className="sub">
-            Abu Dhabi Finance Week runs Monday, Dec 7 through Thursday, Dec 10 on Al Maryah Island. The days on
-            either side cover the flights, the city hotel, and two nights in the desert.
+            Dec 5 – Dec 12, 2026. Abu Dhabi Finance Week runs Monday, Dec 7 through Thursday, Dec 10 on Al Maryah
+            Island. The days on either side cover the flights, the city hotel, and two nights in the desert.
           </p>
         </div>
         <ClockBoard />

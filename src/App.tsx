@@ -3,6 +3,7 @@ import { BrantView } from "./components/BrantView";
 import { ChecklistView } from "./components/ChecklistView";
 import { LilyView } from "./components/LilyView";
 import { Summary } from "./components/Summary";
+import { ExploreView } from "./components/ExploreView";
 import { TimelineView } from "./components/TimelineView";
 import { NavProvider, useNav } from "./nav";
 import { ChecklistProvider, LilyProvider } from "./state";
@@ -16,6 +17,7 @@ function Panels() {
         {view === "brant" && <BrantView />}
         {view === "lily" && <LilyView />}
         {view === "timeline" && <TimelineView />}
+        {view === "explore" && <ExploreView />}
         {view === "checklist" && <ChecklistView />}
       </div>
     </main>
@@ -31,7 +33,7 @@ function Shell() {
       <Chrome />
       <Panels />
       <footer className="footer wrap">
-        <p>ADFW 2026 · Brant & Lily Arseneau · Abu Dhabi</p>
+        <p>Lily and Brant's Excellent Adventure · ADFW 2026</p>
         <p>
           Notes and checklist ticks stay in this browser. Booking references, document numbers, phone numbers, and
           email addresses are left off this page on purpose.

@@ -182,3 +182,22 @@ export function loadChecklist(knownIds: string[]): Record<string, WorkflowStatus
 export function saveChecklist(overrides: Record<string, WorkflowStatus>): void {
   writeStorage(CHECK_KEY, JSON.stringify({ version: 1, overrides }));
 }
+
+const EXPLORE_KEY = "adfw2026.explore.v1";
+
+export function loadExplore(knownIds: string[]): string[] {
+  const raw = readStorage(EXPLORE_KEY);
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw) as { version?: number; saved?: unknown };
+    if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.saved)) return [];
+    const known = new Set(knownIds);
+    return parsed.saved.filter((id): id is string => typeof id === "string" && known.has(id));
+  } catch {
+    return [];
+  }
+}
+
+export function saveExplore(saved: string[]): void {
+  writeStorage(EXPLORE_KEY, JSON.stringify({ version: 1, saved }));
+}

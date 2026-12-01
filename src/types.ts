@@ -1,4 +1,4 @@
-export type ViewId = "summary" | "brant" | "lily" | "timeline" | "checklist";
+export type ViewId = "summary" | "brant" | "lily" | "timeline" | "explore" | "checklist";
 
 export type EventStatus = "confirmed" | "pending" | "scheduled" | "in-progress";
 
