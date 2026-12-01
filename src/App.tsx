@@ -1,0 +1,54 @@
+import { Chrome } from "./components/Chrome";
+import { BrantView } from "./components/BrantView";
+import { ChecklistView } from "./components/ChecklistView";
+import { LilyView } from "./components/LilyView";
+import { Summary } from "./components/Summary";
+import { TimelineView } from "./components/TimelineView";
+import { NavProvider, useNav } from "./nav";
+import { ChecklistProvider, LilyProvider } from "./state";
+
+function Panels() {
+  const { view } = useNav();
+  return (
+    <main id="content" className="wrap">
+      <div id={`panel-${view}`} role="tabpanel" aria-labelledby={`tab-${view}`}>
+        {view === "summary" && <Summary />}
+        {view === "brant" && <BrantView />}
+        {view === "lily" && <LilyView />}
+        {view === "timeline" && <TimelineView />}
+        {view === "checklist" && <ChecklistView />}
+      </div>
+    </main>
+  );
+}
+
+function Shell() {
+  return (
+    <div className="page">
+      <a className="skip" href="#content">
+        Skip to content
+      </a>
+      <Chrome />
+      <Panels />
+      <footer className="footer wrap">
+        <p>ADFW 2026 · Brant & Lily Arseneau · Abu Dhabi</p>
+        <p>
+          Notes and checklist ticks stay in this browser. Booking references, document numbers, phone numbers, and
+          email addresses are left off this page on purpose.
+        </p>
+      </footer>
+    </div>
+  );
+}
+
+export function App() {
+  return (
+    <NavProvider>
+      <LilyProvider>
+        <ChecklistProvider>
+          <Shell />
+        </ChecklistProvider>
+      </LilyProvider>
+    </NavProvider>
+  );
+}

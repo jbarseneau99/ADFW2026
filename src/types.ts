@@ -1,0 +1,53 @@
+export type ViewId = "summary" | "brant" | "lily" | "timeline" | "checklist";
+
+export type EventStatus = "confirmed" | "pending" | "scheduled" | "in-progress";
+
+export type WorkflowStatus = "pending" | "in-progress" | "done";
+
+export type Category = "travel" | "hotel" | "adfw" | "desert";
+
+export interface LilyItem {
+  id: string;
+  day: string;
+  time: string;
+  title: string;
+  note: string;
+  location: string;
+  locked: boolean;
+  done: boolean;
+}
+
+export interface AgendaEvent {
+  id: string;
+  time: string;
+  title: string;
+  detail: string;
+  location: string;
+  status: EventStatus;
+}
+
+export interface AgendaDay {
+  id: string;
+  title: string;
+  summary: string;
+  status: EventStatus;
+  events: AgendaEvent[];
+}
+
+export interface CheckItem {
+  id: string;
+  title: string;
+  detail: string;
+  category: Category;
+  status: WorkflowStatus;
+}
+
+export interface SpeakingSlot {
+  id: string;
+  when: string;
+  time: string;
+  title: string;
+  quote?: string;
+  place: string;
+  status: EventStatus;
+}
