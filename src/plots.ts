@@ -1,0 +1,287 @@
+import { DAYS, type DayId } from "./data";
+import type { EventStatus } from "./types";
+
+export type Who = "brant" | "lily" | "joint";
+export type Side = "above" | "below";
+
+export interface Plot {
+  id: string;
+  day: DayId;
+  /** 0 at the start of the day column, 1 at the end. */
+  at: number;
+  side: Side;
+  who: Who;
+  time: string;
+  title: string;
+  location: string;
+  note: string;
+  status: EventStatus;
+  image?: string;
+  quote?: string;
+  exploreId?: string;
+}
+
+export const PLOT_LAYOUT = {
+  dayWidth: 304,
+  pad: 36,
+  cardWidth: 176,
+  cardHeight: 178,
+  cardGap: 16,
+  aboveTop: 44,
+  axisY: 272,
+  belowTop: 318,
+  chartHeight: 572,
+} as const;
+
+export const CHART_WIDTH = PLOT_LAYOUT.pad * 2 + DAYS.length * PLOT_LAYOUT.dayWidth;
+
+export const WHO_LABEL: Record<Who, string> = {
+  brant: "Brant",
+  lily: "Lily",
+  joint: "Joint",
+};
+
+export interface ZoneBand {
+  id: string;
+  label: string;
+  x: number;
+  width: number;
+}
+
+export function zoneBands(): ZoneBand[] {
+  const { dayWidth, pad } = PLOT_LAYOUT;
+  const at = (day: number, fraction = 0) => pad + (day + fraction) * dayWidth;
+  const city = at(1);
+  const desert = at(5, 0.46);
+  const ret = at(7);
+  return [
+    { id: "travel", label: "Travel", x: 0, width: city },
+    { id: "city", label: "Abu Dhabi City & ADFW", x: city, width: desert - city },
+    { id: "desert", label: "Al Wathba Desert", x: desert, width: ret - desert },
+    { id: "return", label: "Return", x: ret, width: CHART_WIDTH - ret },
+  ];
+}
+
+export const PLOTS: Plot[] = [
+  {
+    id: "brant-outbound",
+    day: "2026-12-05",
+    at: 0.38,
+    side: "above",
+    who: "brant",
+    time: "Saturday · still open",
+    title: "Toronto to Abu Dhabi",
+    location: "YYZ → AUH",
+    note: "Brant's outbound flight is not booked yet. Saturday is held for the trip from Toronto. The return is planned for Saturday, Dec 12, leaving with Lily.",
+    status: "pending",
+  },
+  {
+    id: "lily-ey4",
+    day: "2026-12-05",
+    at: 0.76,
+    side: "below",
+    who: "lily",
+    time: "10:00 PM EST",
+    title: "EY 4 departs JFK",
+    location: "JFK Terminal 4",
+    note: "Etihad Airbus A350-1000, Economy Comfort, nonstop. Lands Sunday at 7:40 PM GST. The seat is still to be chosen. An evening Uber to Terminal 4 is still to book.",
+    status: "confirmed",
+    image: "flight",
+  },
+  {
+    id: "brant-welcome",
+    day: "2026-12-06",
+    at: 0.3,
+    side: "above",
+    who: "brant",
+    time: "9:00 AM – 12:00 PM GST",
+    title: "Speakers' Welcome",
+    location: "Zayed National Museum",
+    note: "Private museum tour and speakers' welcome at Norman Foster's falcon-wing museum on Saadiyat. RSVP confirmed. Lily is still on EY 4.",
+    status: "confirmed",
+    image: "museum",
+    exploreId: "museum",
+  },
+  {
+    id: "joint-arrival",
+    day: "2026-12-06",
+    at: 0.74,
+    side: "below",
+    who: "joint",
+    time: "7:40 PM GST",
+    title: "Lily lands · Four Seasons",
+    location: "AUH Terminal A · Al Maryah",
+    note: "EY 4 into Terminal A. The city stay is Four Seasons Hotel Abu Dhabi at Al Maryah Island, four nights through Thursday morning. The suite reply is still open.",
+    status: "confirmed",
+    image: "maryah",
+    exploreId: "maryah",
+  },
+  {
+    id: "brant-adfw1",
+    day: "2026-12-07",
+    at: 0.42,
+    side: "above",
+    who: "brant",
+    time: "Daytime",
+    title: "ADFW opens",
+    location: "Al Maryah Island",
+    note: "First day of Abu Dhabi Finance Week, on the waterfront beside The Galleria. Opening sessions and investor meetings, a short walk from the hotel.",
+    status: "scheduled",
+    image: "galleria",
+    exploreId: "maryah",
+  },
+  {
+    id: "lily-monday",
+    day: "2026-12-07",
+    at: 0.64,
+    side: "below",
+    who: "lily",
+    time: "Open",
+    title: "Lily's city hours",
+    location: "Abu Dhabi",
+    note: "An open block on Lily's plan while Brant is in sessions. Saadiyat, the Grand Mosque, and the Corniche are the easy daytime rides. Nothing here is booked.",
+    status: "scheduled",
+  },
+  {
+    id: "joint-growth",
+    day: "2026-12-08",
+    at: 0.7,
+    side: "above",
+    who: "joint",
+    time: "3:35 – 4:05 PM GST",
+    title: "Growth Stage panel",
+    location: "ADFW · Al Maryah Island",
+    quote: "Beyond the Prototype",
+    note: "Beyond the Prototype: Financing Deep Tech. Confirmed speaking slot. It is on Lily's plan as well.",
+    status: "confirmed",
+  },
+  {
+    id: "brant-wed",
+    day: "2026-12-09",
+    at: 0.56,
+    side: "above",
+    who: "brant",
+    time: "Daytime",
+    title: "ADFW Day 3",
+    location: "Al Maryah Island",
+    note: "Conference sessions and bilateral meetings on the island.",
+    status: "scheduled",
+  },
+  {
+    id: "lily-louvre",
+    day: "2026-12-09",
+    at: 0.34,
+    side: "below",
+    who: "lily",
+    time: "Open",
+    title: "Louvre Abu Dhabi",
+    location: "Saadiyat Island",
+    note: "On Lily's plan as optional cultural time. The hour is not set. The dome's rain of light is the reason to go, and kayaks paddle the water around the museum.",
+    status: "scheduled",
+    image: "louvre",
+    exploreId: "louvre",
+  },
+  {
+    id: "brant-space",
+    day: "2026-12-10",
+    at: 0.4,
+    side: "above",
+    who: "brant",
+    time: "12:05 – 12:25 PM GST",
+    title: "ADSFF space panel",
+    location: "ADFW · Al Maryah Island",
+    quote: "Sustainable View from Space",
+    note: "Confirmed speaking slot. Four Seasons checkout follows in the afternoon, then the drive to Al Wathba.",
+    status: "confirmed",
+  },
+  {
+    id: "joint-wathba",
+    day: "2026-12-10",
+    at: 0.78,
+    side: "below",
+    who: "joint",
+    time: "Afternoon",
+    title: "Transfer to Al Wathba",
+    location: "Al Wathba Desert Resort",
+    note: "Night 1 of 2 at Al Wathba, a Luxury Collection Desert Resort & Spa. The booking is still to finish. The stay is planned whether or not Friday's dinner goes ahead.",
+    status: "pending",
+    image: "fossil",
+    exploreId: "dunes",
+  },
+  {
+    id: "joint-desert",
+    day: "2026-12-11",
+    at: 0.46,
+    side: "above",
+    who: "joint",
+    time: "All day · evening",
+    title: "Desert day & optional dinner",
+    location: "Al Wathba",
+    note: "Night 2 of 2. An optional private dinner for 10 may overlap the Epicon Dubai sunset session. Brant covers the rooms and, if it happens, the dinner. Guests arrange their own transport.",
+    status: "pending",
+    image: "flamingos",
+    exploreId: "stars",
+  },
+  {
+    id: "joint-ey3",
+    day: "2026-12-12",
+    at: 0.34,
+    side: "below",
+    who: "joint",
+    time: "9:25 AM GST",
+    title: "EY 3 departs AUH",
+    location: "AUH Terminal A",
+    note: "Lily's nonstop to JFK Terminal 4, arriving 3:00 PM EST the same day. U.S. preclearance is at Terminal A before departure. Leave Al Wathba with time to spare.",
+    status: "confirmed",
+    image: "flight",
+  },
+  {
+    id: "brant-return",
+    day: "2026-12-12",
+    at: 0.7,
+    side: "above",
+    who: "brant",
+    time: "Morning · still open",
+    title: "Onward to Toronto",
+    location: "AUH → YYZ",
+    note: "Brant's flight to Toronto is not booked yet. The plan is to leave Abu Dhabi the same morning as Lily.",
+    status: "pending",
+  },
+];
+
+export interface PlacedPlot {
+  plot: Plot;
+  /** Node center, in chart pixels. */
+  x: number;
+  cardLeft: number;
+}
+
+export function placePlots(plots: Plot[] = PLOTS): PlacedPlot[] {
+  const { dayWidth, pad, cardWidth, cardGap } = PLOT_LAYOUT;
+  const dayIndex = new Map(DAYS.map((day, index) => [day.id, index]));
+  const placed: PlacedPlot[] = plots.map((plot) => {
+    const index = dayIndex.get(plot.day) ?? 0;
+    const x = pad + (index + plot.at) * dayWidth;
+    return { plot, x, cardLeft: x - cardWidth / 2 };
+  });
+
+  for (const side of ["above", "below"] as const) {
+    const group = placed.filter((item) => item.plot.side === side).sort((a, b) => a.x - b.x);
+    for (let index = 1; index < group.length; index += 1) {
+      const min = group[index - 1].cardLeft + cardWidth + cardGap;
+      if (group[index].cardLeft < min) group[index].cardLeft = min;
+    }
+    if (!group.length) continue;
+    const maxLeft = CHART_WIDTH - pad - cardWidth;
+    const overflow = group[group.length - 1].cardLeft - maxLeft;
+    if (overflow > 0) {
+      for (const item of group) item.cardLeft -= overflow;
+    }
+    if (group[0].cardLeft < pad) {
+      const shift = pad - group[0].cardLeft;
+      for (const item of group) item.cardLeft += shift;
+    }
+  }
+
+  return placed;
+}

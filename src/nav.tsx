@@ -6,6 +6,7 @@ export const VIEWS: { id: ViewId; label: string }[] = [
   { id: "brant", label: "Brant" },
   { id: "lily", label: "Lily" },
   { id: "timeline", label: "Timeline" },
+  { id: "explore", label: "Explore" },
   { id: "checklist", label: "Checklist" },
 ];
 

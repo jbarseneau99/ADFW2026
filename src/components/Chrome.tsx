@@ -4,10 +4,11 @@ import type { ViewId } from "../types";
 import { ClockLine } from "./Clocks";
 
 const TITLES: Record<ViewId, string> = {
-  summary: "ADFW 2026 · Abu Dhabi Itinerary",
+  summary: "Lily and Brant's Excellent Adventure",
   brant: "Brant · ADFW 2026",
   lily: "Lily · ADFW 2026",
   timeline: "Timeline · ADFW 2026",
+  explore: "Activities & Sites · ADFW 2026",
   checklist: "Checklist · ADFW 2026",
 };
 
@@ -70,8 +71,8 @@ export function Chrome() {
             <circle cx="32" cy="18" r="3.2" fill="#c6a36a" />
           </svg>
           <span>
-            <span className="brand-kicker">Abu Dhabi Finance Week</span>
-            <span className="brand-name">ADFW 2026</span>
+            <span className="brand-name">Lily and Brant's Excellent Adventure</span>
+            <span className="brand-kicker">ADFW 2026</span>
           </span>
         </a>
         <p className="brand-dates">Dec 5 – Dec 12, 2026</p>

@@ -65,12 +65,10 @@ for (const file of files) {
   });
 }
 
-const images = [
-  "public/images/al-maryah.jpg",
-  "public/images/al-wathba.jpg",
-  "public/images/etihad-a350.jpg",
-  "public/images/zayed-museum.jpg",
-];
+const images = readdirSync(join(root, "public/images"))
+  .filter((name) => /\.jpe?g$/i.test(name))
+  .sort()
+  .map((name) => join("public/images", name));
 for (const image of images) {
   const path = join(root, image);
   const size = statSync(path).size;
