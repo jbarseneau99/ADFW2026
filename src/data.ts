@@ -299,9 +299,19 @@ export const BRANT_DAYS: AgendaDay[] = [
   {
     id: "2026-12-07",
     title: "ADFW Day 1",
-    summary: "Opening sessions on Al Maryah Island, then Four Seasons check-in at 3:00 PM GST.",
+    summary: "Coffee with Julien Pageaud at 10:00 AM GST, then opening sessions. Four Seasons check-in at 3:00 PM GST.",
     status: "scheduled",
     events: [
+      {
+        id: "brant-dec7-julien",
+        time: "10:00 AM GST",
+        title: "Coffee with Julien Pageaud (Sparkle Ventures)",
+        detail:
+          "Introduced by Aaron Burnett. Coffee, planned for 30–45 minutes. Brant has access to the Speakers Lounge; Julien suggested ADGM and Brant confirmed on Dec 3.",
+        location: "Speakers Lounge, ADGM, Al Maryah Island",
+        status: "confirmed",
+        dossierId: "julien-pageaud",
+      },
       {
         id: "brant-dec7-open",
         time: "Daytime",

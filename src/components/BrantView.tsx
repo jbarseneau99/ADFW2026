@@ -1,11 +1,29 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { asset } from "../assets";
 import { BRANT_DAYS, DAYS, HOTELS, SPEAKING, photoById } from "../data";
+import { useNav } from "../nav";
 import { BadgeRow, SpeakerBadge, StatusBadge } from "./ui";
 import { Route } from "./ui";
 
+function dayForAnchor(anchor: string) {
+  return BRANT_DAYS.find(
+    (item) => item.id === anchor || `brant-${item.id}` === anchor || item.events.some((event) => event.id === anchor),
+  );
+}
+
+function initialOpenDays(): Set<string> {
+  const open = new Set<string>(["2026-12-06", "2026-12-07"]);
+  const raw = window.location.hash.replace(/^#/, "");
+  const [view, anchor] = raw.split("/");
+  if (view !== "brant" || !anchor) return open;
+  const day = dayForAnchor(anchor);
+  if (day) open.add(day.id);
+  return open;
+}
+
 export function BrantView() {
-  const [open, setOpen] = useState<Set<string>>(() => new Set(["2026-12-06"]));
+  const { go, anchor } = useNav();
+  const [open, setOpen] = useState<Set<string>>(initialOpenDays);
   const allOpen = open.size === BRANT_DAYS.length;
 
   const toggle = (id: string) => {
@@ -21,6 +39,13 @@ export function BrantView() {
     setOpen(value ? new Set(BRANT_DAYS.map((day) => day.id)) : new Set());
   };
 
+  useEffect(() => {
+    if (!anchor) return;
+    const day = dayForAnchor(anchor);
+    if (!day) return;
+    setOpen((current) => (current.has(day.id) ? current : new Set(current).add(day.id)));
+  }, [anchor]);
+
   const cityPhoto = photoById("hotel");
   const desertPhoto = photoById("desert");
   const museumPhoto = photoById("adfw");
@@ -32,8 +57,8 @@ export function BrantView() {
         <h1>J. Brant Arseneau</h1>
         <SpeakerBadge kind="profile" />
         <p>
-          Speaking schedule, the confirmed Four Seasons stay, and the Toronto–Abu Dhabi flights. Outbound EY 22 is
-          confirmed. The return on Saturday, Dec 12 is still to book.
+          Speaking schedule, the confirmed Four Seasons stay, Monday's coffee at ADGM, and the Toronto–Abu Dhabi
+          flights. Outbound EY 22 is confirmed. The return on Saturday, Dec 12 is still to book.
         </p>
       </header>
 
@@ -207,7 +232,7 @@ export function BrantView() {
                   <div className="drawer-inner" id={`panel-${day.id}`}>
                     <ul className="event-list">
                       {day.events.map((event) => (
-                        <li key={event.id}>
+                        <li key={event.id} id={event.id}>
                           <span className="event-time">{event.time}</span>
                           <div>
                             <div className="event-title">
@@ -216,6 +241,15 @@ export function BrantView() {
                             </div>
                             <p>{event.detail}</p>
                             <p className="place">{event.location}</p>
+                            {event.dossierId && (
+                              <button
+                                type="button"
+                                className="btn btn-text event-link"
+                                onClick={() => go("dossiers", event.dossierId)}
+                              >
+                                Open the dossier
+                              </button>
+                            )}
                           </div>
                         </li>
                       ))}

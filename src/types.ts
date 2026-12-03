@@ -1,4 +1,4 @@
-export type ViewId = "summary" | "brant" | "lily" | "timeline" | "explore" | "checklist";
+export type ViewId = "summary" | "brant" | "lily" | "timeline" | "dossiers" | "explore" | "checklist";
 
 export type EventStatus = "confirmed" | "pending" | "scheduled" | "in-progress";
 
@@ -28,6 +28,8 @@ export interface AgendaEvent {
   location: string;
   status: EventStatus;
   mark?: SpeakerMark;
+  /** Dossier id, opened from the Dossiers tab. */
+  dossierId?: string;
 }
 
 export interface AgendaDay {

@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { asset } from "../assets";
+import { DOSSIERS } from "../dossiers";
 import { HOTELS, PHOTOS, SPEAKING, photoById } from "../data";
 import { useNav } from "../nav";
 import type { ViewId } from "../types";
 import { ClockBoard } from "./Clocks";
 import { TileArt } from "./TileArt";
-import { Arrow, BadgeRow } from "./ui";
+import { Arrow, BadgeRow, StatusBadge } from "./ui";
 
 interface TileModel {
   id: "hotel" | "desert" | "flight" | "adfw";
@@ -218,6 +219,30 @@ export function Summary() {
         <p className="prose">
           The Speakers' Welcome runs 9:00 AM – 12:00 PM GST. EY 22 lands at 12:20 PM GST, after it ends.
         </p>
+      </section>
+
+      <section className="speaking-block">
+        <div className="section-head">
+          <p className="kicker">Confirmed meeting</p>
+          <h2>Monday coffee</h2>
+        </div>
+        <ol className="speaking-list">
+          {DOSSIERS.map((dossier) => (
+            <li key={dossier.id}>
+              <button type="button" onClick={() => go("dossiers", dossier.id)}>
+                <span className="when">
+                  {dossier.whenLabel}
+                  <small>{dossier.timeLabel}</small>
+                </span>
+                <span className="what">
+                  <strong>Coffee with Julien Pageaud</strong>
+                  <em>Sparkle Ventures · {dossier.whereLabel}</em>
+                </span>
+                <StatusBadge status={dossier.status} />
+              </button>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="stay-notes">

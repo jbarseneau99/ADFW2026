@@ -21,6 +21,8 @@ export interface Plot {
   image?: string;
   quote?: string;
   exploreId?: string;
+  /** Dossier id, opened from the detail under the chart. */
+  dossierId?: string;
 }
 
 export const PLOT_LAYOUT = {
@@ -139,10 +141,23 @@ export const PLOTS: Plot[] = [
     time: "Daytime",
     title: "ADFW opens",
     location: "Al Maryah Island",
-    note: "First day of Abu Dhabi Finance Week, on the waterfront beside The Galleria. Opening sessions and investor meetings. Four Seasons check-in is at 3:00 PM GST, a short walk from the sessions.",
+    note: "First day of Abu Dhabi Finance Week, on the waterfront beside The Galleria. Opening sessions and investor meetings. A confirmed coffee with Julien Pageaud is at 10:00 AM GST in the ADGM Speakers Lounge. Four Seasons check-in is at 3:00 PM GST, a short walk from the sessions.",
     status: "scheduled",
     image: "galleria",
     exploreId: "maryah",
+  },
+  {
+    id: "brant-julien",
+    day: "2026-12-07",
+    at: 0.22,
+    side: "below",
+    who: "brant",
+    time: "10:00 AM GST",
+    title: "Coffee with Julien",
+    location: "Speakers Lounge, ADGM",
+    note: "Coffee with Julien Pageaud of Sparkle Ventures, introduced by Aaron Burnett. Plan for 30–45 minutes. Brant has access to the Speakers Lounge; Julien suggested ADGM and Brant confirmed on Dec 3.",
+    status: "confirmed",
+    dossierId: "julien-pageaud",
   },
   {
     id: "joint-checkin",
