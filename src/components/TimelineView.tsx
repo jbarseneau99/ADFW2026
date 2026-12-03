@@ -29,11 +29,13 @@ const PLACED = placePlots();
 const ZONES = zoneBands();
 
 export function TimelineView() {
-  const { go } = useNav();
+  const { go, anchor } = useNav();
   const scroller = useRef<HTMLDivElement>(null);
   const drag = useRef({ x: 0, left: 0, id: -1, moved: false });
   const [filter, setFilter] = useState<Filter>("all");
-  const [selected, setSelected] = useState("brant-welcome");
+  const [selected, setSelected] = useState(() =>
+    anchor && PLOTS.some((plot) => plot.id === anchor) ? anchor : "brant-welcome",
+  );
   const [hover, setHover] = useState<string | null>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
 
@@ -49,6 +51,17 @@ export function TimelineView() {
       setSelected(visible[0]?.plot.id ?? "");
     }
   }, [visible, selected]);
+
+  useEffect(() => {
+    if (!anchor || !PLOTS.some((plot) => plot.id === anchor)) return;
+    setSelected(anchor);
+    const card = document.getElementById(`plot-${anchor}`);
+    const el = scroller.current;
+    if (!card || !el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const left = card.offsetLeft - (el.clientWidth - card.clientWidth) / 2;
+    el.scrollTo({ left: Math.max(0, left), behavior: reduce ? "auto" : "smooth" });
+  }, [anchor]);
 
   useEffect(() => {
     const el = scroller.current;
@@ -113,7 +126,9 @@ export function TimelineView() {
         <h1>Plotted timeline</h1>
         <p>
           The week as a chart. Travel at the edges, Abu Dhabi and ADFW through the middle, Al Wathba once Thursday
-          turns toward the desert. Brant, Lily, and the joint milestones each keep their own color.
+          turns toward the desert. Sunday night, Dec 6, is still an open hotel night before Monday's Four Seasons
+          check-in. Monday morning has a confirmed coffee at the ADGM Speakers Lounge. Brant, Lily, and the joint
+          milestones each keep their own color.
         </p>
       </header>
 
@@ -219,7 +234,7 @@ export function TimelineView() {
         </button>
       </div>
 
-      <Detail plot={active} onExplore={(id) => go("explore", id)} />
+      <Detail plot={active} onExplore={(id) => go("explore", id)} onDossier={(id) => go("dossiers", id)} />
     </div>
   );
 }
@@ -243,6 +258,7 @@ function PlotCard({
   return (
     <button
       type="button"
+      id={`plot-${plot.id}`}
       className={`plot-card who-${plot.who}${hot ? " is-hot" : ""}${plot.status === "pending" ? " is-pending" : ""}${plot.mark === "speaker" ? " is-speaker" : ""}`}
       style={{ left, top, width: PLOT_LAYOUT.cardWidth, height: PLOT_LAYOUT.cardHeight }}
       aria-pressed={hot}
@@ -269,7 +285,15 @@ function PlotCard({
   );
 }
 
-function Detail({ plot, onExplore }: { plot: Plot | null; onExplore: (id: string) => void }) {
+function Detail({
+  plot,
+  onExplore,
+  onDossier,
+}: {
+  plot: Plot | null;
+  onExplore: (id: string) => void;
+  onDossier: (id: string) => void;
+}) {
   if (!plot) {
     return (
       <section className="plot-detail is-empty" aria-live="polite">
@@ -300,6 +324,11 @@ function Detail({ plot, onExplore }: { plot: Plot | null; onExplore: (id: string
         {plot.exploreId && (
           <button type="button" className="btn btn-ghost" onClick={() => onExplore(plot.exploreId!)}>
             See it in Activities & Sites
+          </button>
+        )}
+        {plot.dossierId && (
+          <button type="button" className="btn btn-ghost" onClick={() => onDossier(plot.dossierId!)}>
+            Open the dossier
           </button>
         )}
       </div>

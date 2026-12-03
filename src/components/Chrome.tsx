@@ -8,6 +8,7 @@ const TITLES: Record<ViewId, string> = {
   brant: "Brant · ADFW 2026",
   lily: "Lily · ADFW 2026",
   timeline: "Timeline · ADFW 2026",
+  dossiers: "Dossiers · ADFW 2026",
   explore: "Activities & Sites · ADFW 2026",
   checklist: "Checklist · ADFW 2026",
 };

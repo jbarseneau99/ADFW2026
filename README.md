@@ -35,13 +35,16 @@ The Vite `base` is `/ADFW2026/`, which matches the project-site URL above.
 - **Lily** has a day-by-day plan. Confirmed Etihad flights stay locked. Other notes can be added, edited, checked off, or removed. Use **Export JSON** and **Import JSON** to move that plan between browsers. **Reset to defaults** restores the original week.
 - **Timeline** is a horizontal chart of the week, Saturday Dec 5 through Saturday Dec 12. Filter by Brant, Lily, or joint milestones. A click or hover opens the note under the chart.
 - **Explore** is a guide to Abu Dhabi for Lily: museums, the waterfront, and Al Wathba. **Interested** stars stay in this browser.
+- **Dossiers** holds the full pre-meeting briefs. Monday's confirmed coffee with Julien Pageaud (Sparkle Ventures) is on Brant's day and the timeline, and both link to his brief.
 - **Checklist** ticks are saved in this browser. **Reset to defaults** restores the original statuses.
 
 Both are stored in `localStorage` on the device you are using. Nothing is sent to a server.
 
 ## Privacy
 
-This repository is published on GitHub Pages. Do not add passport numbers, booking references, confirmation codes, e-ticket numbers, phone numbers, or personal or work email addresses. Flight numbers, hotels, times, and schedules are fine.
+This repository is published on GitHub Pages. Do not add passport numbers, booking references, confirmation codes, e-ticket numbers, phone numbers, or personal email addresses. A counterpart's published professional address may appear in a dossier. Flight numbers, hotels, times, and schedules are fine.
+
+The build allows Julien Pageaud's published Sparkle address and the public LinkedIn activity id for the May 2025 MBZUAI Palmside Chat. Every other address, phone number, and long booking-style number still fails the build.
 
 `npm run build` fails if the source or the built site contains those patterns, or if a bundled photograph is missing.
 

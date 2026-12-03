@@ -21,6 +21,8 @@ export interface Plot {
   image?: string;
   quote?: string;
   exploreId?: string;
+  /** Dossier id, opened from the detail under the chart. */
+  dossierId?: string;
 }
 
 export const PLOT_LAYOUT = {
@@ -53,7 +55,7 @@ export interface ZoneBand {
 export function zoneBands(): ZoneBand[] {
   const { dayWidth, pad } = PLOT_LAYOUT;
   const at = (day: number, fraction = 0) => pad + (day + fraction) * dayWidth;
-  const city = at(1);
+  const city = at(1, 0.5);
   const desert = at(5, 0.46);
   const ret = at(7);
   return [
@@ -68,14 +70,14 @@ export const PLOTS: Plot[] = [
   {
     id: "brant-outbound",
     day: "2026-12-05",
-    at: 0.38,
+    at: 0.42,
     side: "above",
     who: "brant",
-    time: "Saturday · still open",
-    title: "Toronto to Abu Dhabi",
-    location: "YYZ → AUH",
-    note: "Brant's outbound flight is not booked yet. Saturday is held for the trip from Toronto. The return is planned for Saturday, Dec 12, leaving with Lily.",
-    status: "pending",
+    time: "2:25 PM EST",
+    title: "EY 22 departs YYZ",
+    location: "YYZ Terminal 1",
+    note: "Etihad Airbus A380-800, Business Value, nonstop 12h 55m. Priority Access is included. The seat is not yet selected. Checked bags are 2 × 32 kg, and the cabin bag is 12 kg. Lands Sunday at 12:20 PM GST in AUH Terminal A. The return on Saturday, Dec 12 is still to book.",
+    status: "confirmed",
   },
   {
     id: "lily-ey4",
@@ -93,28 +95,40 @@ export const PLOTS: Plot[] = [
   {
     id: "brant-welcome",
     day: "2026-12-06",
-    at: 0.3,
+    at: 0.24,
     side: "above",
     who: "brant",
     time: "9:00 AM – 12:00 PM GST",
     title: "Speakers' Welcome",
     location: "Zayed National Museum",
-    note: "Private museum tour and speakers' welcome at Norman Foster's falcon-wing museum on Saadiyat. RSVP confirmed. Lily is still on EY 4.",
+    note: "Private museum tour and speakers' welcome at Norman Foster's falcon-wing museum on Saadiyat. RSVP confirmed. EY 22 lands at 12:20 PM GST, after this session ends, so Brant misses it on this flight. Lily is still on EY 4 until 7:40 PM.",
     status: "confirmed",
     image: "museum",
     exploreId: "museum",
   },
   {
-    id: "joint-arrival",
+    id: "brant-lands",
     day: "2026-12-06",
-    at: 0.74,
+    at: 0.52,
+    side: "above",
+    who: "brant",
+    time: "12:20 PM GST",
+    title: "EY 22 lands at AUH",
+    location: "AUH Terminal A",
+    note: "Nonstop from Toronto Pearson Terminal 1. Airbus A380-800, Business Value, 12h 55m. The Speakers' Welcome ended at noon. Sunday night at Four Seasons is not booked: the hotel had no Dec 6 availability because of the F1 Grand Prix, and Brant asked to be notified if it opens. Check-in is Monday at 3:00 PM GST.",
+    status: "confirmed",
+  },
+  {
+    id: "joint-sunday-night",
+    day: "2026-12-06",
+    at: 0.78,
     side: "below",
     who: "joint",
-    time: "7:40 PM GST",
-    title: "Lily lands · Four Seasons",
-    location: "AUH Terminal A · Al Maryah",
-    note: "EY 4 into Terminal A. The city stay is Four Seasons Hotel Abu Dhabi at Al Maryah Island, four nights through Thursday morning. The suite reply is still open.",
-    status: "confirmed",
+    time: "Sunday night",
+    title: "Hotel still needed",
+    location: "Abu Dhabi",
+    note: "Sunday night, Dec 6, is not covered. Four Seasons Hotel Abu Dhabi at Al Maryah Island had no availability because of the F1 Grand Prix. Brant asked to be notified if that night opens up. Brant is on the ground from 12:20 PM GST, and Lily lands at 7:40 PM GST on EY 4. The confirmed Four Seasons check-in is Monday at 3:00 PM.",
+    status: "pending",
     image: "maryah",
     exploreId: "maryah",
   },
@@ -127,22 +141,37 @@ export const PLOTS: Plot[] = [
     time: "Daytime",
     title: "ADFW opens",
     location: "Al Maryah Island",
-    note: "First day of Abu Dhabi Finance Week, on the waterfront beside The Galleria. Opening sessions and investor meetings, a short walk from the hotel.",
+    note: "First day of Abu Dhabi Finance Week, on the waterfront beside The Galleria. Opening sessions and investor meetings. A confirmed coffee with Julien Pageaud is at 10:00 AM GST in the ADGM Speakers Lounge. Four Seasons check-in is at 3:00 PM GST, a short walk from the sessions.",
     status: "scheduled",
     image: "galleria",
     exploreId: "maryah",
   },
   {
-    id: "lily-monday",
+    id: "brant-julien",
+    day: "2026-12-07",
+    at: 0.22,
+    side: "below",
+    who: "brant",
+    time: "10:00 AM GST",
+    title: "Coffee with Julien",
+    location: "Speakers Lounge, ADGM",
+    note: "Coffee with Julien Pageaud of Sparkle Ventures, introduced by Aaron Burnett. Plan for 30–45 minutes. Brant has access to the Speakers Lounge; Julien suggested ADGM and Brant confirmed on Dec 3.",
+    status: "confirmed",
+    dossierId: "julien-pageaud",
+  },
+  {
+    id: "joint-checkin",
     day: "2026-12-07",
     at: 0.64,
     side: "below",
-    who: "lily",
-    time: "Open",
-    title: "Lily's city hours",
-    location: "Abu Dhabi",
-    note: "An open block on Lily's plan while Brant is in sessions. Saadiyat, the Grand Mosque, and the Corniche are the easy daytime rides. Nothing here is booked.",
-    status: "scheduled",
+    who: "joint",
+    time: "3:00 PM GST",
+    title: "Four Seasons check-in",
+    location: "Al Maryah Island",
+    note: "Deluxe King Room – City View at Four Seasons Hotel Abu Dhabi at Al Maryah Island. Check-in is 3:00 PM GST, and early check-in is unavailable. The stay is three nights: Monday Dec 7, Tuesday Dec 8, and Wednesday Dec 9. Check-out is Thursday Dec 10 at 12:00 noon GST. Sunday night is not part of this reservation. Lily's other daytime hours are still open.",
+    status: "confirmed",
+    image: "maryah",
+    exploreId: "maryah",
   },
   {
     id: "joint-growth",
@@ -194,7 +223,7 @@ export const PLOTS: Plot[] = [
     title: "ADSFF space panel",
     location: "ADFW · Al Maryah Island",
     quote: "Sustainable View from Space",
-    note: "Confirmed speaking slot. Four Seasons checkout follows in the afternoon, then the drive to Al Wathba.",
+    note: "Confirmed speaking slot. Four Seasons checkout is 12:00 noon GST, five minutes before this panel, on the same island. The drive to Al Wathba follows.",
     status: "confirmed",
     mark: "speaker",
   },
@@ -207,7 +236,7 @@ export const PLOTS: Plot[] = [
     time: "Afternoon",
     title: "Transfer to Al Wathba",
     location: "Al Wathba Desert Resort",
-    note: "Night 1 of 2 at Al Wathba, a Luxury Collection Desert Resort & Spa. The booking is still to finish. The stay is planned whether or not Friday's dinner goes ahead.",
+    note: "After the noon checkout from Four Seasons. Night 1 of 2 at Al Wathba, a Luxury Collection Desert Resort & Spa. The booking is still to finish. The stay is planned whether or not Friday's dinner goes ahead.",
     status: "pending",
     image: "fossil",
     exploreId: "dunes",

@@ -66,7 +66,7 @@ export const SITES: Site[] = [
     area: "Saadiyat Cultural District · about 20 minutes",
     when: "Weekday morning · about 2 hours",
     summary:
-      "Norman Foster's falcon-wing towers are the new national museum, and the easiest landmark on Saadiyat to pick out of a car window. Sunday morning, Dec 6, is Brant's Speakers' Welcome here, hours before EY 4 lands. A weekday morning during ADFW is the better visit for Lily, while the conference is on Al Maryah.",
+      "Norman Foster's falcon-wing towers are the new national museum, and the easiest landmark on Saadiyat to pick out of a car window. The Speakers' Welcome is here Sunday morning, Dec 6, from 9:00 AM to 12:00 PM GST. Brant's EY 22 lands at 12:20 PM GST, after that session, and Lily's EY 4 lands at 7:40 PM. A weekday morning during ADFW is the better visit for Lily, while the conference is on Al Maryah.",
     image: "museum",
     links: [{ label: "Zayed National Museum", href: "https://www.zayednationalmuseum.ae/" }],
   },

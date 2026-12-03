@@ -1,11 +1,29 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { asset } from "../assets";
 import { BRANT_DAYS, DAYS, HOTELS, SPEAKING, photoById } from "../data";
+import { useNav } from "../nav";
 import { BadgeRow, SpeakerBadge, StatusBadge } from "./ui";
 import { Route } from "./ui";
 
+function dayForAnchor(anchor: string) {
+  return BRANT_DAYS.find(
+    (item) => item.id === anchor || `brant-${item.id}` === anchor || item.events.some((event) => event.id === anchor),
+  );
+}
+
+function initialOpenDays(): Set<string> {
+  const open = new Set<string>(["2026-12-06", "2026-12-07"]);
+  const raw = window.location.hash.replace(/^#/, "");
+  const [view, anchor] = raw.split("/");
+  if (view !== "brant" || !anchor) return open;
+  const day = dayForAnchor(anchor);
+  if (day) open.add(day.id);
+  return open;
+}
+
 export function BrantView() {
-  const [open, setOpen] = useState<Set<string>>(() => new Set(["2026-12-06"]));
+  const { go, anchor } = useNav();
+  const [open, setOpen] = useState<Set<string>>(initialOpenDays);
   const allOpen = open.size === BRANT_DAYS.length;
 
   const toggle = (id: string) => {
@@ -21,6 +39,13 @@ export function BrantView() {
     setOpen(value ? new Set(BRANT_DAYS.map((day) => day.id)) : new Set());
   };
 
+  useEffect(() => {
+    if (!anchor) return;
+    const day = dayForAnchor(anchor);
+    if (!day) return;
+    setOpen((current) => (current.has(day.id) ? current : new Set(current).add(day.id)));
+  }, [anchor]);
+
   const cityPhoto = photoById("hotel");
   const desertPhoto = photoById("desert");
   const museumPhoto = photoById("adfw");
@@ -32,27 +57,47 @@ export function BrantView() {
         <h1>J. Brant Arseneau</h1>
         <SpeakerBadge kind="profile" />
         <p>
-          Speaking schedule, both hotels, and the Toronto–Abu Dhabi flights. The return is planned for Saturday,
-          Dec 12, leaving Abu Dhabi alongside Lily.
+          Speaking schedule, the confirmed Four Seasons stay, Monday's coffee at ADGM, and the Toronto–Abu Dhabi
+          flights. Outbound EY 22 is confirmed. The return on Saturday, Dec 12 is still to book.
         </p>
       </header>
 
       <section className="card" id="brant-flights">
         <div className="section-head">
-          <p className="kicker">Flights</p>
-          <h2>Toronto YYZ ↔ Abu Dhabi AUH</h2>
+          <p className="kicker">Outbound · confirmed</p>
+          <h2>Etihad EY 22 · Airbus A380-800</h2>
+          <StatusBadge status="confirmed" />
+        </div>
+        <Route
+          flight="EY 22"
+          meta="Nonstop · 12h 55m"
+          depart={{ code: "YYZ", place: "Terminal 1", when: "Sat Dec 5 · 2:25 PM EST" }}
+          arrive={{ code: "AUH", place: "Terminal A", when: "Sun Dec 6 · 12:20 PM GST" }}
+        />
+        <ul className="fact-row">
+          <li>Business Value</li>
+          <li>Priority Access included</li>
+          <li>2 × 32 kg checked bags</li>
+          <li>12 kg cabin bag</li>
+          <li>Seat not yet selected</li>
+        </ul>
+        <div className="section-head spaced">
+          <p className="kicker">Return · still to book</p>
+          <h2>Abu Dhabi to Toronto</h2>
           <StatusBadge status="pending" />
         </div>
         <Route
           pending
           flight="Pending"
-          meta="Return Sat Dec 12 with Lily"
-          depart={{ code: "YYZ", place: "Toronto Pearson", when: "Outbound still open" }}
-          arrive={{ code: "AUH", place: "Abu Dhabi", when: "Sat Dec 12 departure" }}
+          meta="Sat Dec 12"
+          depart={{ code: "AUH", place: "Abu Dhabi", when: "Sat Dec 12 · still open" }}
+          arrive={{ code: "YYZ", place: "Toronto Pearson", when: "Same morning as Lily" }}
         />
         <p className="prose">
-          Neither direction is booked yet. Saturday, Dec 5 is held for travel from Toronto to Abu Dhabi. On
-          Saturday, Dec 12 Brant leaves AUH for Toronto on the same morning Lily departs on EY 3.
+          Abu Dhabi is nine hours ahead of Toronto in December, so a Saturday afternoon departure lands Sunday at
+          12:20 PM GST. That is after the Speakers' Welcome, which ends at noon. The return from Abu Dhabi on
+          Saturday, Dec 12 is not booked yet. The plan is still to leave alongside Lily, whose EY 3 departs AUH
+          Terminal A at 9:25 AM GST.
         </p>
       </section>
 
@@ -106,6 +151,9 @@ export function BrantView() {
             </li>
           ))}
         </ol>
+        <p className="prose">
+          EY 22 lands at AUH Terminal A at 12:20 PM GST on Sunday, after the Speakers' Welcome ends at noon.
+        </p>
       </section>
 
       <section className="card" id="credentials">
@@ -184,7 +232,7 @@ export function BrantView() {
                   <div className="drawer-inner" id={`panel-${day.id}`}>
                     <ul className="event-list">
                       {day.events.map((event) => (
-                        <li key={event.id}>
+                        <li key={event.id} id={event.id}>
                           <span className="event-time">{event.time}</span>
                           <div>
                             <div className="event-title">
@@ -193,6 +241,15 @@ export function BrantView() {
                             </div>
                             <p>{event.detail}</p>
                             <p className="place">{event.location}</p>
+                            {event.dossierId && (
+                              <button
+                                type="button"
+                                className="btn btn-text event-link"
+                                onClick={() => go("dossiers", event.dossierId)}
+                              >
+                                Open the dossier
+                              </button>
+                            )}
                           </div>
                         </li>
                       ))}
