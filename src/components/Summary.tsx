@@ -20,9 +20,9 @@ interface TileModel {
 const TILES: TileModel[] = [
   {
     id: "hotel",
-    kicker: "City stay · 4 nights",
+    kicker: "City stay · 3 nights",
     title: "Four Seasons Hotel Abu Dhabi at Al Maryah Island",
-    meta: "Sun Dec 6 – Thu Dec 10 · suite confirmation pending",
+    meta: "Mon Dec 7 – Thu Dec 10 · Sun Dec 6 night still open",
     action: "Open Brant's stay",
     view: "brant",
     anchor: "stay-city",
@@ -99,7 +99,8 @@ export function Summary() {
           <p className="lede">ADFW 2026</p>
           <p className="sub">
             Dec 5 – Dec 12, 2026. Abu Dhabi Finance Week runs Monday, Dec 7 through Thursday, Dec 10 on Al Maryah
-            Island. The days on either side cover the flights, the city hotel, and two nights in the desert.
+            Island. The days on either side cover the flights, three confirmed nights at the city hotel, and two
+            nights in the desert. Sunday night, Dec 6, still needs a room.
           </p>
         </div>
         <ClockBoard />
@@ -118,13 +119,13 @@ export function Summary() {
         </article>
         <article>
           <p>Confirmed flights</p>
-          <strong>Lily · EY 4 / EY 3</strong>
-          <span>Brant · Pending</span>
+          <strong>EY 22 · EY 4 · EY 3</strong>
+          <span>Brant's Dec 12 return still open</span>
         </article>
         <article>
           <p>Hotels</p>
           <strong>Four Seasons · Al Wathba</strong>
-          <span>Dec 6–10 suite pending · Dec 10–12 desert</span>
+          <span>Dec 7–10 confirmed · Dec 6 night open</span>
         </article>
       </section>
 
@@ -132,6 +133,30 @@ export function Summary() {
         {TILES.map((tile) => (
           <DestinationTile key={tile.id} tile={tile} />
         ))}
+      </section>
+
+      <section className="glance">
+        <div className="section-head">
+          <p className="kicker">Confirmed · return still open</p>
+          <h2>Brant's Etihad flight</h2>
+        </div>
+        <button type="button" className="glance-row" onClick={() => go("brant", "brant-flights")}>
+          <span>
+            <strong>EY 22</strong>
+            <em>Sat Dec 5 · 2:25 PM EST · YYZ Terminal 1</em>
+          </span>
+          <span className="glance-arrow" aria-hidden="true">
+            →
+          </span>
+          <span>
+            <strong>AUH Terminal A</strong>
+            <em>Sun Dec 6 · 12:20 PM GST · A380 · Business Value · 12h 55m</em>
+          </span>
+        </button>
+        <p className="prose">
+          Nonstop from Toronto. Priority Access is included, the seat is not selected yet, and the bags are 2 × 32 kg
+          checked plus a 12 kg cabin bag. The Saturday, Dec 12 flight back to Toronto is still to book.
+        </p>
       </section>
 
       <section className="glance">
@@ -190,6 +215,9 @@ export function Summary() {
             </li>
           ))}
         </ol>
+        <p className="prose">
+          The Speakers' Welcome runs 9:00 AM – 12:00 PM GST. EY 22 lands at 12:20 PM GST, after it ends.
+        </p>
       </section>
 
       <section className="stay-notes">

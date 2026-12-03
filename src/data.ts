@@ -55,12 +55,12 @@ export const HOTELS = {
   city: {
     name: "Four Seasons Hotel Abu Dhabi at Al Maryah Island",
     short: "Four Seasons Abu Dhabi",
-    dates: "Sun Dec 6 – Thu Dec 10",
-    nights: "4 nights",
-    status: "in-progress" as const,
-    summary: "Planned city stay. Suite confirmation is still pending.",
+    dates: "Mon Dec 7 – Thu Dec 10",
+    nights: "3 nights",
+    status: "confirmed" as const,
+    summary: "Deluxe King Room, city view. Sunday night, Dec 6, is not included.",
     detail:
-      "Brant and Lily plan to stay here for four nights. The suite reply is still open. Conrad Etihad Towers remains the backup suite if Four Seasons cannot confirm.",
+      "Check-in is Monday, Dec 7 at 3:00 PM GST. Early check-in is unavailable. Check-out is Thursday, Dec 10 at 12:00 noon GST. The three nights are Monday Dec 7, Tuesday Dec 8, and Wednesday Dec 9. Four Seasons had no room for Sunday night, Dec 6, because of the F1 Grand Prix. Brant asked to be notified if that night opens up, so a hotel for Sunday night is still needed.",
   },
   desert: {
     name: "Al Wathba, a Luxury Collection Desert Resort & Spa",
@@ -100,7 +100,7 @@ export const LILY_DEFAULTS: LilyItem[] = [
     day: "2026-12-06",
     time: "7:40 PM GST",
     title: "Arrive Abu Dhabi on EY 4",
-    note: "Nonstop from JFK into AUH Terminal A. The Speakers' Welcome at Zayed National Museum is earlier the same day, 9:00 AM – 12:00 PM GST, before this landing.",
+    note: "Nonstop from JFK into AUH Terminal A. Brant lands earlier the same day at 12:20 PM GST on EY 22. The Speakers' Welcome, 9:00 AM – 12:00 PM GST, ends before his landing and before this one.",
     location: "AUH Terminal A",
     locked: true,
     done: false,
@@ -109,9 +109,9 @@ export const LILY_DEFAULTS: LilyItem[] = [
     id: "lily-dec6-hotel",
     day: "2026-12-06",
     time: "Evening",
-    title: "City hotel with Brant",
-    note: "Four Seasons Hotel Abu Dhabi at Al Maryah Island, through Thursday morning. Suite confirmation is still pending.",
-    location: "Al Maryah Island",
+    title: "Sunday night still open",
+    note: "Four Seasons is confirmed Monday, Dec 7 through Thursday, Dec 10: Deluxe King Room, city view, check-in 3:00 PM GST. Sunday night, Dec 6, is not included. Four Seasons had no availability that night because of the F1 Grand Prix. Brant asked to be notified if it opens.",
+    location: "Abu Dhabi",
     locked: false,
     done: false,
   },
@@ -238,43 +238,53 @@ export const BRANT_DAYS: AgendaDay[] = [
   {
     id: "2026-12-05",
     title: "Toronto to Abu Dhabi",
-    summary: "Outbound flight still to be booked.",
-    status: "pending",
+    summary: "Etihad EY 22 departs YYZ Terminal 1 at 2:25 PM EST.",
+    status: "confirmed",
     events: [
       {
         id: "brant-dec5-fly",
-        time: "TBD",
-        title: "Travel from Toronto to Abu Dhabi",
+        time: "2:25 PM EST",
+        title: "Depart Toronto on Etihad EY 22",
         detail:
-          "YYZ to AUH is not booked yet. Saturday is held for the outbound trip. The return is planned for Saturday, Dec 12, leaving Abu Dhabi alongside Lily.",
-        location: "Toronto Pearson (YYZ) → Abu Dhabi (AUH)",
-        status: "pending",
+          "Airbus A380-800, Business Value, nonstop 12h 55m. Priority Access is included. The seat is not yet selected. Checked bags: 2 × 32 kg. Cabin bag: 12 kg. Lands Sunday at 12:20 PM GST in AUH Terminal A. The return on Saturday, Dec 12 is still to book.",
+        location: "Toronto Pearson (YYZ), Terminal 1",
+        status: "confirmed",
       },
     ],
   },
   {
     id: "2026-12-06",
-    title: "Speakers' welcome and Lily's arrival",
-    summary: "Museum morning, hotel check-in, then EY 4 at 7:40 PM GST.",
-    status: "confirmed",
+    title: "Land in Abu Dhabi",
+    summary: "EY 22 at 12:20 PM GST, after the Speakers' Welcome. Sunday night still needs a hotel.",
+    status: "pending",
     events: [
       {
         id: "brant-dec6-welcome",
         time: "9:00 AM – 12:00 PM GST",
         title: "Speakers' Welcome & Private Museum Tour",
-        detail: "RSVP confirmed.",
+        detail:
+          "RSVP confirmed. EY 22 lands at 12:20 PM GST, after this session ends, so Brant misses the museum morning on this flight.",
         location: "Zayed National Museum",
         status: "confirmed",
         mark: "invite",
       },
       {
-        id: "brant-dec6-hotel",
-        time: "Afternoon",
-        title: "Check in at Four Seasons Abu Dhabi",
+        id: "brant-dec6-arrive",
+        time: "12:20 PM GST",
+        title: "Arrive Abu Dhabi on Etihad EY 22",
         detail:
-          "Four Seasons Hotel Abu Dhabi at Al Maryah Island, four nights through Thursday. Suite confirmation is still pending. Conrad Etihad Towers is the backup suite.",
-        location: "Al Maryah Island",
-        status: "in-progress",
+          "Nonstop from Toronto Pearson Terminal 1 on an Airbus A380-800, 12h 55m, into AUH Terminal A. The Speakers' Welcome has already ended.",
+        location: "AUH Terminal A",
+        status: "confirmed",
+      },
+      {
+        id: "brant-dec6-night",
+        time: "Sunday night",
+        title: "Hotel for Sunday night still needed",
+        detail:
+          "Four Seasons Hotel Abu Dhabi at Al Maryah Island had no availability for Sunday night, Dec 6, because of the F1 Grand Prix. Brant asked to be notified if Dec 6 opens up. The confirmed check-in is Monday at 3:00 PM GST, so this night is not covered.",
+        location: "Abu Dhabi",
+        status: "pending",
       },
       {
         id: "brant-dec6-lily",
@@ -289,7 +299,7 @@ export const BRANT_DAYS: AgendaDay[] = [
   {
     id: "2026-12-07",
     title: "ADFW Day 1",
-    summary: "Opening sessions and investor meetings on Al Maryah Island.",
+    summary: "Opening sessions on Al Maryah Island, then Four Seasons check-in at 3:00 PM GST.",
     status: "scheduled",
     events: [
       {
@@ -299,6 +309,15 @@ export const BRANT_DAYS: AgendaDay[] = [
         detail: "First day of Abu Dhabi Finance Week.",
         location: "Al Maryah Island",
         status: "scheduled",
+      },
+      {
+        id: "brant-dec7-checkin",
+        time: "3:00 PM GST",
+        title: "Check in at Four Seasons Abu Dhabi",
+        detail:
+          "Deluxe King Room – City View at Four Seasons Hotel Abu Dhabi at Al Maryah Island. Early check-in is unavailable. Three nights: Monday Dec 7, Tuesday Dec 8, and Wednesday Dec 9. Check-out is Thursday, Dec 10 at 12:00 noon GST.",
+        location: "Al Maryah Island",
+        status: "confirmed",
       },
       {
         id: "brant-dec7-meet",
@@ -366,6 +385,15 @@ export const BRANT_DAYS: AgendaDay[] = [
     status: "confirmed",
     events: [
       {
+        id: "brant-dec10-out",
+        time: "12:00 noon GST",
+        title: "Check out of Four Seasons",
+        detail:
+          "End of the three-night stay, Deluxe King Room – City View. Checkout is noon, and the space panel on the same island runs 12:05 – 12:25 PM GST.",
+        location: "Al Maryah Island",
+        status: "confirmed",
+      },
+      {
         id: "brant-dec10-panel",
         time: "12:05 – 12:25 PM GST",
         title: "ADSFF Space Panel",
@@ -373,14 +401,6 @@ export const BRANT_DAYS: AgendaDay[] = [
         location: "ADFW, Al Maryah Island",
         status: "confirmed",
         mark: "speaker",
-      },
-      {
-        id: "brant-dec10-out",
-        time: "Afternoon",
-        title: "Check out of Four Seasons",
-        detail: "End of the four-night city stay.",
-        location: "Al Maryah Island",
-        status: "scheduled",
       },
       {
         id: "brant-dec10-wathba",
@@ -464,7 +484,8 @@ export const CHECKLIST: CheckItem[] = [
     category: "adfw",
     status: "done",
     title: "Speakers' Welcome",
-    detail: "Sunday, Dec 6, 9:00 AM – 12:00 PM GST at Zayed National Museum. RSVP confirmed.",
+    detail:
+      "Sunday, Dec 6, 9:00 AM – 12:00 PM GST at Zayed National Museum. RSVP confirmed. EY 22 lands at 12:20 PM GST, after the session ends.",
   },
   {
     id: "speaker-permit",
@@ -483,9 +504,10 @@ export const CHECKLIST: CheckItem[] = [
   {
     id: "fs-reply",
     category: "hotel",
-    status: "in-progress",
-    title: "Four Seasons suite reply",
-    detail: "Waiting on suite availability at Four Seasons Hotel Abu Dhabi at Al Maryah Island for Dec 6–10.",
+    status: "done",
+    title: "Four Seasons Abu Dhabi",
+    detail:
+      "Confirmed Monday Dec 7 through Thursday Dec 10, three nights, Deluxe King Room – City View. Check-in Monday at 3:00 PM GST. Early check-in is unavailable. Check-out Thursday at 12:00 noon GST.",
   },
   {
     id: "cvent",
@@ -497,9 +519,17 @@ export const CHECKLIST: CheckItem[] = [
   {
     id: "brant-flights",
     category: "travel",
+    status: "done",
+    title: "Brant's outbound flight",
+    detail:
+      "Etihad EY 22 is confirmed. YYZ Terminal 1, Sat Dec 5 at 2:25 PM EST, to AUH Terminal A, Sun Dec 6 at 12:20 PM GST. Airbus A380-800, Business Value, nonstop 12h 55m. Priority Access is included. The seat is not yet selected. Bags: 2 × 32 kg checked, 12 kg cabin.",
+  },
+  {
+    id: "brant-return",
+    category: "travel",
     status: "pending",
-    title: "Brant's YYZ flights",
-    detail: "Toronto (YYZ) and Abu Dhabi (AUH) are still to book. The return is planned for Saturday, Dec 12, alongside Lily.",
+    title: "Brant's return flight",
+    detail: "The flight from Abu Dhabi back to Toronto on Saturday, Dec 12 is still to book. The plan is to leave alongside Lily.",
   },
   {
     id: "lily-uber",
@@ -509,11 +539,12 @@ export const CHECKLIST: CheckItem[] = [
     detail: "Saturday, Dec 5 evening airport transfer to JFK Terminal 4, in time for the 10:00 PM EST Etihad EY 4 departure.",
   },
   {
-    id: "city-suite",
+    id: "sunday-night",
     category: "hotel",
     status: "pending",
-    title: "City suite decision",
-    detail: "Four Seasons is the planned city stay. Conrad Etihad Towers remains the backup suite if that reply does not come through.",
+    title: "Sunday night, Dec 6",
+    detail:
+      "Four Seasons had no availability for Sunday night, Dec 6, because of the F1 Grand Prix. Brant asked to be notified if that night opens up. A hotel room is still needed before Monday's 3:00 PM check-in.",
   },
   {
     id: "wathba-booking",

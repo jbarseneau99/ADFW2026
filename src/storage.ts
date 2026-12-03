@@ -7,6 +7,22 @@ export const CHECK_KEY = "adfw2026.checklist.v1";
 const LILY_KIND = "adfw2026-lily-schedule";
 const DEFAULT_IDS = new Set(LILY_DEFAULTS.map((item) => item.id));
 const LOCKED = new Map(LILY_DEFAULTS.filter((item) => item.locked).map((item) => [item.id, item]));
+
+/** Earlier published copy of an editable default. An untouched saved row takes the new copy. */
+const REPLACED_DEFAULTS: Record<string, { time: string; title: string; note: string; location: string }> = {
+  "lily-dec6-arrive": {
+    time: "7:40 PM GST",
+    title: "Arrive Abu Dhabi on EY 4",
+    note: "Nonstop from JFK into AUH Terminal A. The Speakers' Welcome at Zayed National Museum is earlier the same day, 9:00 AM – 12:00 PM GST, before this landing.",
+    location: "AUH Terminal A",
+  },
+  "lily-dec6-hotel": {
+    time: "Evening",
+    title: "City hotel with Brant",
+    note: "Four Seasons Hotel Abu Dhabi at Al Maryah Island, through Thursday morning. Suite confirmation is still pending.",
+    location: "Al Maryah Island",
+  },
+};
 const WORKFLOW = new Set<WorkflowStatus>(["pending", "in-progress", "done"]);
 
 export interface LilyState {
@@ -106,11 +122,24 @@ export function normalizeLily(raw: unknown): LilyState | null {
     seen.add(item.id);
     const locked = LOCKED.get(item.id);
     if (locked) {
-      items.push({ ...locked, note: item.note, done: item.done });
+      const previous = REPLACED_DEFAULTS[item.id];
+      const note = previous && item.note === previous.note ? locked.note : item.note;
+      items.push({ ...locked, note, done: item.done });
       continue;
     }
     const base = LILY_DEFAULTS.find((candidate) => candidate.id === item.id);
     if (base) {
+      const previous = REPLACED_DEFAULTS[item.id];
+      const stillOriginal =
+        previous !== undefined &&
+        item.time === previous.time &&
+        item.title === previous.title &&
+        item.note === previous.note &&
+        item.location === previous.location;
+      if (stillOriginal) {
+        items.push({ ...base, done: item.done });
+        continue;
+      }
       items.push({
         ...base,
         time: item.time || base.time,

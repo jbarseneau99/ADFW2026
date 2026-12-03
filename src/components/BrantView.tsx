@@ -32,27 +32,47 @@ export function BrantView() {
         <h1>J. Brant Arseneau</h1>
         <SpeakerBadge kind="profile" />
         <p>
-          Speaking schedule, both hotels, and the Toronto–Abu Dhabi flights. The return is planned for Saturday,
-          Dec 12, leaving Abu Dhabi alongside Lily.
+          Speaking schedule, the confirmed Four Seasons stay, and the Toronto–Abu Dhabi flights. Outbound EY 22 is
+          confirmed. The return on Saturday, Dec 12 is still to book.
         </p>
       </header>
 
       <section className="card" id="brant-flights">
         <div className="section-head">
-          <p className="kicker">Flights</p>
-          <h2>Toronto YYZ ↔ Abu Dhabi AUH</h2>
+          <p className="kicker">Outbound · confirmed</p>
+          <h2>Etihad EY 22 · Airbus A380-800</h2>
+          <StatusBadge status="confirmed" />
+        </div>
+        <Route
+          flight="EY 22"
+          meta="Nonstop · 12h 55m"
+          depart={{ code: "YYZ", place: "Terminal 1", when: "Sat Dec 5 · 2:25 PM EST" }}
+          arrive={{ code: "AUH", place: "Terminal A", when: "Sun Dec 6 · 12:20 PM GST" }}
+        />
+        <ul className="fact-row">
+          <li>Business Value</li>
+          <li>Priority Access included</li>
+          <li>2 × 32 kg checked bags</li>
+          <li>12 kg cabin bag</li>
+          <li>Seat not yet selected</li>
+        </ul>
+        <div className="section-head spaced">
+          <p className="kicker">Return · still to book</p>
+          <h2>Abu Dhabi to Toronto</h2>
           <StatusBadge status="pending" />
         </div>
         <Route
           pending
           flight="Pending"
-          meta="Return Sat Dec 12 with Lily"
-          depart={{ code: "YYZ", place: "Toronto Pearson", when: "Outbound still open" }}
-          arrive={{ code: "AUH", place: "Abu Dhabi", when: "Sat Dec 12 departure" }}
+          meta="Sat Dec 12"
+          depart={{ code: "AUH", place: "Abu Dhabi", when: "Sat Dec 12 · still open" }}
+          arrive={{ code: "YYZ", place: "Toronto Pearson", when: "Same morning as Lily" }}
         />
         <p className="prose">
-          Neither direction is booked yet. Saturday, Dec 5 is held for travel from Toronto to Abu Dhabi. On
-          Saturday, Dec 12 Brant leaves AUH for Toronto on the same morning Lily departs on EY 3.
+          Abu Dhabi is nine hours ahead of Toronto in December, so a Saturday afternoon departure lands Sunday at
+          12:20 PM GST. That is after the Speakers' Welcome, which ends at noon. The return from Abu Dhabi on
+          Saturday, Dec 12 is not booked yet. The plan is still to leave alongside Lily, whose EY 3 departs AUH
+          Terminal A at 9:25 AM GST.
         </p>
       </section>
 
@@ -106,6 +126,9 @@ export function BrantView() {
             </li>
           ))}
         </ol>
+        <p className="prose">
+          EY 22 lands at AUH Terminal A at 12:20 PM GST on Sunday, after the Speakers' Welcome ends at noon.
+        </p>
       </section>
 
       <section className="card" id="credentials">

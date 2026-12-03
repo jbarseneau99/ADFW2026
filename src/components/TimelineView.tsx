@@ -113,7 +113,8 @@ export function TimelineView() {
         <h1>Plotted timeline</h1>
         <p>
           The week as a chart. Travel at the edges, Abu Dhabi and ADFW through the middle, Al Wathba once Thursday
-          turns toward the desert. Brant, Lily, and the joint milestones each keep their own color.
+          turns toward the desert. Sunday night, Dec 6, is still an open hotel night before Monday's Four Seasons
+          check-in. Brant, Lily, and the joint milestones each keep their own color.
         </p>
       </header>
 
