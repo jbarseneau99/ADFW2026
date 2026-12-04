@@ -5,6 +5,7 @@ import { HOTELS, PHOTOS, SPEAKING, photoById } from "../data";
 import { useNav } from "../nav";
 import type { ViewId } from "../types";
 import { ClockBoard } from "./Clocks";
+import { EventTicket } from "./EventTicket";
 import { TileArt } from "./TileArt";
 import { Arrow, BadgeRow, StatusBadge } from "./ui";
 
@@ -94,6 +95,8 @@ export function Summary() {
 
   return (
     <div className="stack">
+      <EventTicket placement="glance" />
+
       <section className="hero">
         <div className="hero-copy">
           <h1>Lily and Brant's Excellent Adventure</h1>

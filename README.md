@@ -45,7 +45,7 @@ Both are stored in `localStorage` on the device you are using. Nothing is sent t
 
 This repository is published on GitHub Pages. Do not add passport numbers, booking references, confirmation codes, e-ticket numbers, phone numbers, or personal email addresses. A counterpart's published professional address may appear in a dossier. Flight numbers, hotels, times, and schedules are fine.
 
-The build allows Julien Pageaud's published Sparkle address and the public LinkedIn activity id for the May 2025 MBZUAI Palmside Chat. Every other address, phone number, and long booking-style number still fails the build.
+The build allows Julien Pageaud's published Sparkle address, the public LinkedIn activity id for the May 2025 MBZUAI Palmside Chat, and the official ADFW speaker desk address (speakers@adfw.com), which Brant approved publishing on Dec 4, 2026. Brant's ADFW Executive ticket is on the Summary and Brant pages for the same reason. Every other address, phone number, and long booking-style number still fails the build.
 
 `npm run build` fails if the source or the built site contains those patterns, or if a bundled photograph is missing.
 

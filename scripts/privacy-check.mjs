@@ -49,12 +49,17 @@ try {
 }
 
 /**
- * Public facts a dossier may name. Personal mail, phones, and booking numbers stay blocked.
+ * Public facts this site may name. Personal mail, phones, and booking numbers stay blocked.
  * julien@sparkle.vc is Julien Pageaud's published professional address.
  * 7333791460011540482 is the public LinkedIn activity id for the MBZUAI Palmside Chat (May 29, 2025).
+ * speakers@adfw.com is the official ADFW speaker support address, not a personal mailbox.
+ * Brant approved publishing it on Dec 4, 2026.
  */
 function redactAllowedPublic(line) {
-  return line.replace(/julien@sparkle\.vc/gi, "").replace(/7333791460011540482/g, "");
+  return line
+    .replace(/julien@sparkle\.vc/gi, "")
+    .replace(/7333791460011540482/g, "")
+    .replace(/speakers@adfw\.com/gi, "");
 }
 
 const hits = [];

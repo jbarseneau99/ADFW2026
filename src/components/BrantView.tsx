@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { asset } from "../assets";
 import { BRANT_DAYS, DAYS, HOTELS, SPEAKING, photoById } from "../data";
 import { useNav } from "../nav";
+import { EventTicket } from "./EventTicket";
 import { BadgeRow, Route, ScrollRow, SpeakerBadge, StatusBadge } from "./ui";
 
 function dayForAnchor(anchor: string) {
@@ -55,11 +56,16 @@ export function BrantView() {
         <p className="kicker">Traveler</p>
         <h1>J. Brant Arseneau</h1>
         <SpeakerBadge kind="profile" />
+      </header>
+
+      <EventTicket placement="card" />
+
+      <div className="page-intro">
         <p>
           Speaking schedule, the confirmed Four Seasons stay, Monday's coffee at ADGM, and the Toronto–Abu Dhabi
           flights. Outbound EY 22 is confirmed. The return on Saturday, Dec 12 is still to book.
         </p>
-      </header>
+      </div>
 
       <section className="card" id="brant-flights">
         <div className="section-head">
@@ -169,10 +175,17 @@ export function BrantView() {
             </div>
           </li>
           <li>
+            <StatusBadge status="confirmed" />
+            <div>
+              <strong>ADFW Executive ticket</strong>
+              <p>Download and QR code are in the ticket card at the top of this page.</p>
+            </div>
+          </li>
+          <li>
             <StatusBadge status="in-progress" />
             <div>
-              <strong>ADFW Cvent eTicket</strong>
-              <p>Speaker bio and headshot confirmation are still in progress. The ticket number stays off this page.</p>
+              <strong>Speaker bio and headshot</strong>
+              <p>Confirmation is still in progress.</p>
             </div>
           </li>
         </ul>
