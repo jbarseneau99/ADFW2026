@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
-import type { EventStatus, SpeakerMark, WorkflowStatus } from "../types";
+import { useRef, type ReactNode } from "react";
+import type { EventStatus, LoopStatus, SpeakerMark, WorkflowStatus } from "../types";
+import { scrollClass, useScrollEdges } from "../viewport";
 
 const LABELS: Record<EventStatus | WorkflowStatus, string> = {
   confirmed: "Confirmed",
@@ -11,6 +12,16 @@ const LABELS: Record<EventStatus | WorkflowStatus, string> = {
 
 export function StatusBadge({ status }: { status: EventStatus | WorkflowStatus }) {
   return <span className={`badge badge-${status}`}>{LABELS[status]}</span>;
+}
+
+const LOOP_LABEL: Record<LoopStatus, string> = {
+  open: "Open",
+  "in-progress": "In Progress",
+  waiting: "Waiting",
+};
+
+export function LoopBadge({ status }: { status: LoopStatus }) {
+  return <span className={`badge badge-${status}`}>{LOOP_LABEL[status]}</span>;
 }
 
 const SPEAKER_LABEL: Record<SpeakerMark | "profile", string> = {
@@ -134,6 +145,24 @@ export function Arrow() {
     <svg className="arrow" viewBox="0 0 20 20" aria-hidden="true">
       <path d="M4 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+export function ScrollRow({
+  className,
+  label,
+  children,
+}: {
+  className: string;
+  label: string;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const edges = useScrollEdges(ref);
+  return (
+    <div ref={ref} className={`${className}${scrollClass(edges)}`} role="group" aria-label={label}>
+      {children}
+    </div>
   );
 }
 

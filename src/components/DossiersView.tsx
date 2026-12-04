@@ -1,6 +1,7 @@
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { DOSSIERS, type Dossier, type DossierBlock, type DossierSource } from "../dossiers";
 import { useNav } from "../nav";
+import { scrollClass, useScrollEdges } from "../viewport";
 import { StatusBadge } from "./ui";
 
 export function DossiersView() {
@@ -138,7 +139,7 @@ function Block({ block, sources }: { block: DossierBlock; sources: DossierSource
     return (
       <figure className="table-figure">
         <figcaption>{block.caption}</figcaption>
-        <div className="table-scroll">
+        <TableScroll>
           <table className="dossier-table">
             <thead>
               <tr>
@@ -153,13 +154,15 @@ function Block({ block, sources }: { block: DossierBlock; sources: DossierSource
               {block.rows.map((row) => (
                 <tr key={row[0]}>
                   {row.map((cell, index) => (
-                    <td key={`${row[0]}-${block.columns[index]}`}>{cell}</td>
+                    <td key={`${row[0]}-${block.columns[index]}`} data-label={block.columns[index]}>
+                      {cell}
+                    </td>
                   ))}
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
         {block.note && <p className="table-note">{block.note}</p>}
       </figure>
     );
@@ -180,6 +183,25 @@ function Block({ block, sources }: { block: DossierBlock; sources: DossierSource
     );
   }
   return <SourceList sources={sources} />;
+}
+
+function TableScroll({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const edges = useScrollEdges(ref);
+  return (
+    <div className="table-block">
+      {!edges.end && <p className="scroll-cue">Swipe sideways to see the rest of this table.</p>}
+      <div
+        ref={ref}
+        className={`table-scroll${scrollClass(edges)}`}
+        tabIndex={0}
+        role="region"
+        aria-label="Swipe sideways if this table is wider than the screen"
+      >
+        {children}
+      </div>
+    </div>
+  );
 }
 
 function SourceList({ sources }: { sources: DossierSource[] }): ReactNode {

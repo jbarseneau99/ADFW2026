@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      document.documentElement.dataset.viewport = window.matchMedia("(max-width: 719px)").matches ? "narrow" : "wide";
+    </script>
     <meta name="theme-color" content="#f3ecdf" />
     <meta
       name="description"

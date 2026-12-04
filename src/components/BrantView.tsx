@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import { asset } from "../assets";
 import { BRANT_DAYS, DAYS, HOTELS, SPEAKING, photoById } from "../data";
 import { useNav } from "../nav";
-import { BadgeRow, SpeakerBadge, StatusBadge } from "./ui";
-import { Route } from "./ui";
+import { BadgeRow, Route, ScrollRow, SpeakerBadge, StatusBadge } from "./ui";
 
 function dayForAnchor(anchor: string) {
   return BRANT_DAYS.find(
@@ -189,7 +188,7 @@ export function BrantView() {
             {allOpen ? "Collapse all" : "Expand all"}
           </button>
         </div>
-        <div className="day-jump" aria-label="Jump to a day">
+        <ScrollRow className="day-jump" label="Jump to a day">
           {DAYS.map((day) => (
             <button
               key={day.id}
@@ -203,7 +202,7 @@ export function BrantView() {
               {day.number}
             </button>
           ))}
-        </div>
+        </ScrollRow>
         <div className="day-list">
           {BRANT_DAYS.map((day) => {
             const meta = DAYS.find((entry) => entry.id === day.id)!;

@@ -36,6 +36,7 @@ The Vite `base` is `/ADFW2026/`, which matches the project-site URL above.
 - **Timeline** is a horizontal chart of the week, Saturday Dec 5 through Saturday Dec 12. Filter by Brant, Lily, or joint milestones. A click or hover opens the note under the chart.
 - **Explore** is a guide to Abu Dhabi for Lily: museums, the waterfront, and Al Wathba. **Interested** stars stay in this browser.
 - **Dossiers** holds the full pre-meeting briefs. Monday's confirmed coffee with Julien Pageaud (Sparkle Ventures) is on Brant's day and the timeline, and both link to his brief.
+- **Aaron** lists open loops with Aaron Taylor for this week: what Brant still owes him, and what is still owed back. Finished items stay off the list. Contact details stay off the page.
 - **Checklist** ticks are saved in this browser. **Reset to defaults** restores the original statuses.
 
 Both are stored in `localStorage` on the device you are using. Nothing is sent to a server.

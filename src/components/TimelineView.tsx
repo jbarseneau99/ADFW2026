@@ -14,6 +14,7 @@ import {
   type Plot,
   type Who,
 } from "../plots";
+import { useNarrowViewport } from "../viewport";
 import { SpeakerBadge, StatusBadge } from "./ui";
 
 type Filter = "all" | Who;
@@ -30,6 +31,7 @@ const ZONES = zoneBands();
 
 export function TimelineView() {
   const { go, anchor } = useNav();
+  const narrow = useNarrowViewport();
   const scroller = useRef<HTMLDivElement>(null);
   const drag = useRef({ x: 0, left: 0, id: -1, moved: false });
   const [filter, setFilter] = useState<Filter>("all");
@@ -154,12 +156,13 @@ export function TimelineView() {
         </p>
       </div>
 
+      {narrow && !edges.end && <p className="scroll-cue">Swipe sideways for the rest of the week.</p>}
       <div className="plot-stage">
         <button type="button" className="plot-arrow" aria-label="Scroll timeline left" onClick={() => nudge(-1)} disabled={edges.start}>
           <Caret direction="left" />
         </button>
         <div
-          className="plot-scroll"
+          className={`plot-scroll${edges.start ? "" : " can-scroll-start"}${edges.end ? "" : " can-scroll-end"}`}
           ref={scroller}
           tabIndex={0}
           aria-label="Horizontal timeline from December 5 to December 12. Drag, swipe, or use the arrow buttons."

@@ -1,4 +1,4 @@
-export type ViewId = "summary" | "brant" | "lily" | "timeline" | "dossiers" | "explore" | "checklist";
+export type ViewId = "summary" | "brant" | "lily" | "timeline" | "dossiers" | "aaron" | "explore" | "checklist";
 
 export type EventStatus = "confirmed" | "pending" | "scheduled" | "in-progress";
 
@@ -6,6 +6,9 @@ export type EventStatus = "confirmed" | "pending" | "scheduled" | "in-progress";
 export type SpeakerMark = "speaker" | "invite";
 
 export type WorkflowStatus = "pending" | "in-progress" | "done";
+
+/** Open loop on the Aaron tab. Waiting is a hold, quieter than in progress. */
+export type LoopStatus = "open" | "in-progress" | "waiting";
 
 export type Category = "travel" | "hotel" | "adfw" | "desert";
 
