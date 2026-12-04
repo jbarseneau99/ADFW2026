@@ -1,4 +1,5 @@
 import { Chrome } from "./components/Chrome";
+import { AaronView } from "./components/AaronView";
 import { BrantView } from "./components/BrantView";
 import { ChecklistView } from "./components/ChecklistView";
 import { DossiersView } from "./components/DossiersView";
@@ -7,6 +8,7 @@ import { Summary } from "./components/Summary";
 import { ExploreView } from "./components/ExploreView";
 import { TimelineView } from "./components/TimelineView";
 import { NavProvider, useNav } from "./nav";
+import { ViewportSync } from "./viewport";
 import { ChecklistProvider, LilyProvider } from "./state";
 
 function Panels() {
@@ -19,6 +21,7 @@ function Panels() {
         {view === "lily" && <LilyView />}
         {view === "timeline" && <TimelineView />}
         {view === "dossiers" && <DossiersView />}
+        {view === "aaron" && <AaronView />}
         {view === "explore" && <ExploreView />}
         {view === "checklist" && <ChecklistView />}
       </div>
@@ -48,6 +51,7 @@ function Shell() {
 export function App() {
   return (
     <NavProvider>
+      <ViewportSync />
       <LilyProvider>
         <ChecklistProvider>
           <Shell />

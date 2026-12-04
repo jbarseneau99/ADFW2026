@@ -1,6 +1,7 @@
-import { useEffect, type KeyboardEvent } from "react";
+import { useEffect, useRef, type KeyboardEvent } from "react";
 import { VIEWS, useNav } from "../nav";
 import type { ViewId } from "../types";
+import { scrollClass, useScrollEdges } from "../viewport";
 import { ClockLine } from "./Clocks";
 
 const TITLES: Record<ViewId, string> = {
@@ -9,24 +10,59 @@ const TITLES: Record<ViewId, string> = {
   lily: "Lily · ADFW 2026",
   timeline: "Timeline · ADFW 2026",
   dossiers: "Dossiers · ADFW 2026",
+  aaron: "Aaron · ADFW 2026",
   explore: "Activities & Sites · ADFW 2026",
   checklist: "Checklist · ADFW 2026",
 };
 
+function TabCaret({ direction }: { direction: "left" | "right" }) {
+  const points = direction === "left" ? "M13 5 L7 11 L13 17" : "M7 5 L13 11 L7 17";
+  return (
+    <svg viewBox="0 0 20 22" aria-hidden="true">
+      <path d={points} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function Chrome() {
   const { view, go } = useNav();
+  const tabsRef = useRef<HTMLElement>(null);
+  const edges = useScrollEdges(tabsRef);
 
   useEffect(() => {
     document.title = TITLES[view];
   }, [view]);
 
   useEffect(() => {
-    const scroller = document.getElementById("section-tabs");
+    const header = document.querySelector(".topbar");
+    if (!header) return;
+    const sync = () => {
+      document.documentElement.style.setProperty("--header-h", `${Math.ceil(header.getBoundingClientRect().height)}px`);
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, [view]);
+
+  useEffect(() => {
+    const scroller = tabsRef.current;
     const button = document.getElementById(`tab-${view}`);
     if (!scroller || !button) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const left = button.offsetLeft - (scroller.clientWidth - button.clientWidth) / 2;
-    scroller.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    scroller.scrollTo({ left: Math.max(0, left), behavior: reduce ? "auto" : "smooth" });
   }, [view]);
+
+  const nudgeTabs = (direction: number) => {
+    const scroller = tabsRef.current;
+    if (!scroller) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scroller.scrollBy({
+      left: direction * Math.max(160, scroller.clientWidth * 0.7),
+      behavior: reduce ? "auto" : "smooth",
+    });
+  };
 
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
@@ -43,26 +79,52 @@ export function Chrome() {
 
   return (
     <header className="topbar">
-      <nav id="section-tabs" className="tabs" role="tablist" aria-label="Itinerary sections">
-        {VIEWS.map((item, index) => {
-          const selected = view === item.id;
-          return (
-            <button
-              key={item.id}
-              id={`tab-${item.id}`}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              aria-controls={`panel-${item.id}`}
-              tabIndex={selected ? 0 : -1}
-              onClick={() => go(item.id)}
-              onKeyDown={(event) => onKeyDown(event, index)}
-            >
-              {item.label}
-            </button>
-          );
-        })}
-      </nav>
+      <div className="tab-bar">
+        <button
+          type="button"
+          className="tab-nudge tab-nudge-start"
+          aria-label="Show earlier sections"
+          hidden={edges.start}
+          onClick={() => nudgeTabs(-1)}
+        >
+          <TabCaret direction="left" />
+        </button>
+        <nav
+          ref={tabsRef}
+          id="section-tabs"
+          className={`tabs${scrollClass(edges)}`}
+          role="tablist"
+          aria-label="Itinerary sections"
+        >
+          {VIEWS.map((item, index) => {
+            const selected = view === item.id;
+            return (
+              <button
+                key={item.id}
+                id={`tab-${item.id}`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls={`panel-${item.id}`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => go(item.id)}
+                onKeyDown={(event) => onKeyDown(event, index)}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </nav>
+        <button
+          type="button"
+          className="tab-nudge tab-nudge-end"
+          aria-label="Show later sections"
+          hidden={edges.end}
+          onClick={() => nudgeTabs(1)}
+        >
+          <TabCaret direction="right" />
+        </button>
+      </div>
       <div className="brand-row">
         <a className="brand" href="#summary" onClick={(event) => { event.preventDefault(); go("summary"); }}>
           <svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
