@@ -40,8 +40,8 @@ function Shell() {
       <footer className="footer wrap">
         <p>Lily and Brant's Excellent Adventure · ADFW 2026</p>
         <p>
-          Notes and checklist ticks stay in this browser. Booking references, document numbers, phone numbers, and
-          personal email addresses are left off this page on purpose.
+          Notes and checklist ticks stay in this browser. Booking references, phone numbers, and personal email
+          addresses are left off this page on purpose.
         </p>
       </footer>
     </div>

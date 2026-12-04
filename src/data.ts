@@ -74,6 +74,17 @@ export const HOTELS = {
   },
 };
 
+/** Brant approved publishing this ticket on the public itinerary on Dec 4, 2026. */
+export const ADFW_TICKET = {
+  event: "Abu Dhabi Finance Week (ADFW) 2026",
+  type: "Executive (speaker)",
+  id: "4GNDBC4645R",
+  venue: "The Grand Steps, Al Maryah Island, Abu Dhabi",
+  map: "https://maps.app.goo.gl/AyhSLxnbjVfbLLDu8",
+  download: "https://www.adfw.com/d/8SE_njgKJ0SMDIVPCYHjYg/5k9d/L2/6N?",
+  help: "speakers@adfw.com",
+} as const;
+
 export const LILY_DEFAULTS: LilyItem[] = [
   {
     id: "lily-dec5-uber",
@@ -524,7 +535,8 @@ export const CHECKLIST: CheckItem[] = [
     category: "adfw",
     status: "in-progress",
     title: "Cvent eTicket",
-    detail: "ADFW Cvent eTicket, speaker bio, and headshot confirmation are still in progress.",
+    detail:
+      "The Executive ticket is on Brant's page, with the download and QR code. Speaker bio and headshot confirmation are still in progress.",
   },
   {
     id: "brant-flights",
